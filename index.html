@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metcalfe Lab</title>
+<meta name="description" content="The Metcalfe Lab at UCSF studies tuberculosis drug resistance and builds faster, cheaper ways to detect it.">
+<meta property="og:title" content="Metcalfe Lab">
+<meta property="og:description" content="Tuberculosis drug resistance research at UCSF and Zuckerberg San Francisco General.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.semiquant.com/metcalfe/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .lab-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-bottom: 48px; border-bottom: 1px solid var(--ml-line); }
+  .lab-hero canvas { position: absolute; inset: -40px -16px 0; width: calc(100% + 32px); height: calc(100% + 40px); pointer-events: none; }
+  .lab-hero > div, .lab-hero > figure { position: relative; }
+  .lab-hero p { margin: 0 0 14px; max-width: 40em; color: var(--ml-muted); }
+  .lab-hero .ml-lede { color: var(--ml-text); }
+  .lab-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .lab-portrait { margin: 0; display: grid; justify-items: center; gap: 14px; text-align: center; }
+  .lab-ring { width: min(260px, 64vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; display: flex; align-items: flex-end; justify-content: center; box-shadow: 0 0 0 3px var(--ml-accent), 0 0 0 9px rgba(240, 113, 103, 0.12); }
+  .lab-ring img { display: block; height: 88%; width: auto; }
+  .lab-portrait strong { display: block; font-weight: 600; }
+  .lab-portrait span { color: var(--ml-muted); font-size: 0.92rem; }
+
+  .ml-nav .ml-nav-off { display: block; padding: 7px 11px; font-size: 0.92rem; font-weight: 500; white-space: nowrap; color: var(--ml-muted); opacity: 0.4; cursor: not-allowed; user-select: none; }
+
+  /* Publications */
+  .pub-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
+  .pub-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pub-filter { font: 500 0.88rem var(--ml-sans); padding: 6px 13px; border-radius: 999px; border: 1px solid var(--ml-line); background: var(--ml-surface); color: var(--ml-muted); cursor: pointer; }
+  .pub-filter:hover { color: var(--ml-text); }
+  .pub-filter[aria-pressed="true"] { background: var(--ml-accent); border-color: var(--ml-accent); color: var(--ml-on-accent); }
+  .pub-filter small { opacity: 0.75; margin-left: 4px; font-variant-numeric: tabular-nums; }
+  .pub-search { flex: 1 1 240px; min-width: 0; }
+  .pub-count { font-size: 0.88rem; color: var(--ml-muted); font-variant-numeric: tabular-nums; }
+  .pub-year { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--ml-line); }
+  .pub-year h3 { margin: 0; font: 600 1.1rem var(--ml-serif); color: var(--ml-accent); font-variant-numeric: tabular-nums; }
+  .pub-year ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .pub > a { display: block; color: var(--ml-text) !important; font-weight: 600; line-height: 1.4; }
+  .pub > a:hover { color: var(--ml-accent) !important; text-decoration: none; }
+  .pub-authors { display: block; font-size: 0.9rem; color: var(--ml-muted); overflow-wrap: anywhere; }
+  .pub-authors b { color: var(--ml-text); font-weight: 600; }
+  .pub-journal { display: block; font-size: 0.88rem; color: var(--ml-muted); }
+  .pub-pre { margin-left: 6px; }
+  .pub-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--ml-line); font-size: 0.88rem; color: var(--ml-muted); }
+
+  @media (max-width: 760px) {
+    .lab-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lab-portrait { order: -1; }
+    .pub-year { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+</style>
+</head>
+<body class="ml-body">
+<a class="ml-skip" href="#main">Skip to content</a>
+<header class="ml-header">
+  <div class="ml-header-inner">
+    <a class="ml-brand" href="index.html" aria-label="Metcalfe Lab home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#f07167" stroke-linecap="round" stroke-width="3.4"><path d="M7 21.5c3-1.2 5.6-3.8 7.4-7.6"/><path d="M15.5 26c3.8-1.6 7.2-2.6 10-5.6" opacity=".75"/><path d="M17.5 6.5c2 2.8 4.8 4.6 8 5.4"/></svg>
+      <span>Metcalfe Lab</span>
+    </a>
+    <button class="ml-menu-btn" type="button" aria-expanded="false" aria-controls="ml-nav">Menu</button>
+    <nav class="ml-nav" id="ml-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Lab</a></li>
+        <li><span class="ml-nav-off" aria-disabled="true" title="Not available on this site">WHO catalogue</span></li>
+        <li><span class="ml-nav-off" aria-disabled="true" title="Not available on this site">TB-Profiler viewer</span></li>
+        <li><span class="ml-nav-off" aria-disabled="true" title="Not available on this site">nanoLN</span></li>
+        <li><span class="ml-nav-off" aria-disabled="true" title="Not available on this site">nanoComb</span></li>
+        <li><span class="ml-nav-off" aria-disabled="true" title="Not available on this site">Subsample</span></li>
+        <li class="ml-nav-ext"><a href="https://drdx.me" target="_blank" rel="noopener" aria-label="DrDx.Me (opens in a new tab)" title="DrDx.Me"><img src="assets/img/drdx.png" alt="DrDx.Me" width="80" height="23"></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="ml-main" id="main">
+  <div class="lab-hero">
+    <canvas id="smear" aria-hidden="true"></canvas>
+    <div>
+      <div class="ml-eyebrow">UCSF · Zuckerberg San Francisco General</div>
+      <h1 class="ml-h1">Finding drug&#8209;resistant tuberculosis <em>sooner</em>.</h1>
+      <p class="ml-lede">We study how <i>Mycobacterium tuberculosis</i> becomes resistant to the drugs used to treat it, and we build tests that detect that resistance quickly enough to change a patient's treatment.</p>
+      <p>Our work runs from the bench to the clinic. We design targeted sequencing assays that read resistance genes straight from sputum, make lab hardware and methods cheap enough for the places where TB is most common, and run clinical studies in South Africa and Zimbabwe to test whether faster answers lead to better outcomes.</p>
+      <div class="lab-cta">
+        <a class="ml-btn" href="#research">Our research</a>
+        <a class="ml-btn ml-btn-ghost" href="#publications">Publications</a>
+      </div>
+    </div>
+    <figure class="lab-portrait">
+      <div class="lab-ring"><img src="assets/img/metcalfe.jpg" alt="Portrait of John Metcalfe" width="211" height="280"></div>
+      <figcaption>
+        <strong>John Z. Metcalfe, MD, PhD, MPH</strong>
+        <span>Principal Investigator · Professor of Medicine, UCSF</span>
+      </figcaption>
+    </figure>
+  </div>
+
+
+  <section class="ml-section" id="research">
+    <div class="ml-section-head"><h2 class="ml-h2">Research</h2></div>
+    <div class="ml-grid ml-grid-2">
+      <div class="ml-card">
+        <h3 class="ml-h3">Resistance genomics</h3>
+        <p>We map which mutations cause resistance to bedaquiline, pyrazinamide and isoniazid, and track minority variants and heteroresistance that standard tests miss.</p>
+        <div class="ml-card-meta"><i>rv0678</i> · <i>pncA</i> · <i>katG</i> · heteroresistance</div>
+      </div>
+      <div class="ml-card">
+        <h3 class="ml-h3">Sequencing methods and software</h3>
+        <p>We develop amplicon sequencing workflows and the tools behind them, from primer design to read analysis, and benchmark commercial targeted NGS kits.</p>
+        <div class="ml-card-meta">primerJinn · stilPCR · spotPCR · URAdime</div>
+      </div>
+      <div class="ml-card">
+        <h3 class="ml-h3">Affordable lab tools</h3>
+        <p>We replace expensive steps with simple ones: a low-cost bead beater, qPCR counts in place of colony counts, and DNA extraction that works on decontaminated sputum.</p>
+        <div class="ml-card-meta">Turbolysis · CountFU · matrix-based extraction</div>
+      </div>
+      <div class="ml-card">
+        <h3 class="ml-h3">Clinical and public health studies</h3>
+        <p>We measure what rapid testing and new regimens do for patients and programs, through drug-resistance surveys, diagnostic impact studies and treatment trials.</p>
+        <div class="ml-card-meta">Xpert MTB/RIF · national surveys · shorter regimens</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-section" id="people">
+    <div class="ml-section-head"><h2 class="ml-h2">People</h2></div>
+    <div class="ml-grid">
+      <div class="ml-card">
+        <div class="ml-card-kicker">Principal Investigator</div>
+        <h3 class="ml-h3">John Z. Metcalfe, MD, PhD, MPH</h3>
+        <p>Professor of Medicine in the Division of Pulmonary and Critical Care Medicine at UCSF and Zuckerberg San Francisco General Hospital. A pulmonary and critical care physician and epidemiologist who works on the diagnosis and treatment of drug-resistant tuberculosis.</p>
+      </div>
+      <div class="ml-card">
+        <div class="ml-card-kicker">Associate Researcher</div>
+        <h3 class="ml-h3">Jason Limberis, PhD</h3>
+        <p>Does both wet-lab and computational work. Leads the lab's sequencing assay and software development, including primerJinn, stilPCR and spotPCR, and the bedaquiline resistance work.</p>
+      </div>
+      <div class="ml-card">
+        <div class="ml-card-kicker">Staff Research Associate II</div>
+        <h3 class="ml-h3">Josafath (Nick) Aparicio</h3>
+        <p>Works on a project elucidating how <i>rv0678</i> mutations affect bedaquiline resistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-section" id="funding">
+    <div class="ml-section-head"><h2 class="ml-h2">Current funding</h2></div>
+    <div class="ml-grid">
+      <a class="ml-card" href="https://gcgh.grandchallenges.org/grant/turbolysis-low-cost-small-footprint-device-efficient-mycobacterium-tuberculosis-cell-lysis" target="_blank" rel="noopener">
+        <div class="ml-card-kicker">Gates Foundation</div>
+        <h3 class="ml-h3">Turbolysis: a low-cost, small-footprint device for efficient <i>M.&nbsp;tuberculosis</i> cell lysis</h3>
+        <div class="ml-card-meta">INV-095557</div>
+      </a>
+      <a class="ml-card" href="https://reporter.nih.gov/project-details/11398270" target="_blank" rel="noopener">
+        <div class="ml-card-kicker">NIH / NIAID</div>
+        <h3 class="ml-h3">A novel cartridge-based sequencing solution for decentralized <i>M.&nbsp;tuberculosis</i> resistance detection</h3>
+        <div class="ml-card-meta">R01AI177637</div>
+      </a>
+      <a class="ml-card" href="https://reporter.nih.gov/project-details/11392284" target="_blank" rel="noopener">
+        <div class="ml-card-kicker">NIH / NIAID</div>
+        <h3 class="ml-h3">Handheld and population-based sequencing for rapid detection of new and repurposed drug resistance in <i>M.&nbsp;tuberculosis</i></h3>
+        <div class="ml-card-meta">R01AI153213</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="ml-section" id="publications">
+    <div class="ml-section-head">
+      <h2 class="ml-h2">Publications</h2>
+      <span class="ml-eyebrow" id="pub-range"></span>
+    </div>
+    <div class="pub-controls">
+      <div class="pub-filters" role="group" aria-label="Filter by author">
+        <button class="pub-filter" type="button" data-f="all" aria-pressed="true">All<small></small></button>
+        <button class="pub-filter" type="button" data-f="m" aria-pressed="false">Metcalfe<small></small></button>
+        <button class="pub-filter" type="button" data-f="l" aria-pressed="false">Limberis<small></small></button>
+        <button class="pub-filter" type="button" data-f="ml" aria-pressed="false">Joint<small></small></button>
+      </div>
+      <input class="ml-input pub-search" id="pub-q" type="search" placeholder="Search titles, journals, authors" aria-label="Search publications">
+      <span class="pub-count" id="pub-count" aria-live="polite"></span>
+    </div>
+    <div id="pub-list"></div>
+    <p class="pub-note">Publications from <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Metcalfe+JZ%5BAuthor%5D" target="_blank" rel="noopener">PubMed</a>, updated November 2026.</p>
+  </section>
+</main>
+<footer class="ml-footer">
+  <div class="ml-footer-inner">
+    <span>Metcalfe Lab · Division of Pulmonary and Critical Care Medicine · UCSF and Zuckerberg San Francisco General</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+// Lab papers from PubMed. m = Metcalfe JZ is an author, l = Limberis J is an author.
+var PUBS = [{"y":2026,"t":"Whole-genome sequencing guides the successful treatment of extensively drug-resistant TB","j":"IJTLD Open","a":["Makamure B","Phelan J","Bandason T","…","Metcalfe JZ","…","Manasa J"],"d":"10.5588/ijtldopen.26.0169","p":"42746612","pre":false,"m":true,"l":false},{"y":2026,"t":"Evaluation of the GenoScreen Deeplex Myc-TB workflow for drug-resistant tuberculosis testing in South Africa","j":"Front Public Health","a":["Williams J","Steyn J","Grobbelaar M","…","Limberis J","…","Metcalfe JZ"],"d":"10.3389/fpubh.2026.1834699","p":"42483057","pre":false,"m":true,"l":true},{"y":2026,"t":"Impaired IFNγ responsiveness of monocyte-derived lung cells limits immunity to Mycobacterium tuberculosis","j":"Nat Commun","a":["Zheng W","Limberis JD","Howard ZP","Mohapatra A","Takagi E","Ernst JD"],"d":"10.1038/s41467-026-75096-4","p":"42373669","pre":false,"m":false,"l":true},{"y":2026,"t":"Bedaquiline resistance in patients with Xpert MTB/RIF Ultra-tested rifampicin-resistant tuberculosis in the Western Cape, South Africa: a prospective study","j":"Lancet Microbe","a":["Steyn J","Williams J","Naufal F","Limberis J","…","Metcalfe JZ"],"d":"10.1016/j.lanmic.2025.101293","p":"41724179","pre":false,"m":true,"l":true},{"y":2026,"t":"A 3-month clofazimine-rifapentine-containing regimen for drug-susceptible tuberculosis versus standard of care (Clo-Fast): a randomised, open-label, phase 2c clinical trial","j":"Lancet Infect Dis","a":["Metcalfe JZ","Weir IR","Scarsi KK","…","ACTG A5362 study team"],"d":"10.1016/S1473-3099(25)00436-0","p":"40915311","pre":false,"m":true,"l":false},{"y":2025,"t":"CountFU: Ditching CFUs for qPCR enumeration of Mycobacterium tuberculosis and a call to join the revolution","j":"Tuberculosis (Edinb)","a":["Limberis JD","Nalyvayko A","Mohapatra A","Bouzeyen R","Howard Z","Zheng W","Metcalfe JZ"],"d":"10.1016/j.tube.2025.102709","p":"41273880","pre":false,"m":true,"l":true},{"y":2025,"t":"Mycobacterial DNA Extraction using Bead Beating in Custom Buffer Followed by NGS Workflow","j":"J Vis Exp","a":["Limberis JD","Nalyvayko A","Steyn J","Williams J","Grobbelaar M","Warren RM","Metcalfe JZ"],"d":"10.3791/68037","p":"40587400","pre":false,"m":true,"l":true},{"y":2025,"t":"Matrix-based DNA Extraction for Targeted Next-Generation Sequencing on Decontaminated Sputum Samples","j":"J Vis Exp","a":["Williams J","Steyn J","Conceição EC","…","Limberis J","…","Metcalfe JZ"],"d":"10.3791/68147","p":"40549675","pre":false,"m":true,"l":true},{"y":2025,"t":"URAdime - a tool for analyzing primer sequences in sequencing data to identify dimers and super-amplicons","j":"bioRxiv","a":["Limberis JD","Metcalfe JZ"],"d":"10.1101/2025.01.25.634870","p":"39975389","pre":true,"m":true,"l":true},{"y":2024,"t":"spotPCR: A Rapid and Efficient Approach for Indexing Individual Template Molecules using Unique Molecular Identifiers","j":"bioRxiv","a":["Limberis JD","Nagel RJ","Chakravorty S","Block D","Dewell S","Nalyvayko A","Metcalfe JZ"],"d":"10.1101/2024.12.11.627791","p":"39713367","pre":true,"m":true,"l":true},{"y":2024,"t":"stilPCR increases the effective sequencing length of Illumina targeted next-generation sequencing","j":"PLoS One","a":["Limberis JD","Nagel RJ","Chakravorty S","…","Metcalfe JZ"],"d":"10.1371/journal.pone.0314265","p":"39652558","pre":false,"m":true,"l":true},{"y":2024,"t":"Cartridge-based sequencing for bedaquiline resistance detection from sputum","j":"IJTLD Open","a":["Limberis JD","Nagel RJ","Block D","…","Metcalfe JZ"],"d":"10.5588/ijtldopen.24.0124","p":"39301130","pre":false,"m":true,"l":true},{"y":2024,"t":"Turbolysis: A low-cost, small footprint alternative to commercial bead beaters for cell lysis","j":"HardwareX","a":["Limberis JD","Metcalfe JZ"],"d":"10.1016/j.ohx.2024.e00576","p":"39280234","pre":false,"m":true,"l":true},{"y":2024,"t":"The Hidden Epidemic of Isoniazid-Resistant Tuberculosis in South Africa","j":"Ann Am Thorac Soc","a":["Klopper M","van der Merwe CJ","van der Heijden YF","…","Metcalfe JZ","Warren RM"],"d":"10.1513/AnnalsATS.202312-1076OC","p":"38935769","pre":false,"m":true,"l":false},{"y":2024,"t":"Validation of a Handheld 6-Lead Device for QT Interval Monitoring in Resource-Limited Settings","j":"JAMA Netw Open","a":["Metcalfe JZ","Economou T","Naufal F","Kucukosmanoglu M","Kleiman R","Phillips PPJ","Conradie F"],"d":"10.1001/jamanetworkopen.2024.15576","p":"38848063","pre":false,"m":true,"l":false},{"y":2024,"t":"Mycobacterium tuberculosis resides in lysosome-poor monocyte-derived lung cells during chronic infection","j":"PLoS Pathog","a":["Zheng W","Chang IC","Limberis J","…","Ernst JD"],"d":"10.1371/journal.ppat.1012205","p":"38701094","pre":false,"m":false,"l":true},{"y":2024,"t":"Frequency, kinetics and determinants of viable SARS-CoV-2 in bioaerosols from ambulatory COVID-19 patients infected with the Beta, Delta or Omicron variants","j":"Nat Commun","a":["Jaumdally S","Tomasicchio M","Pooran A","…","Limberis J","Metcalfe J","Dheda K"],"d":"10.1038/s41467-024-45400-1","p":"38443359","pre":false,"m":true,"l":true},{"y":2023,"t":"primerJinn: a tool for rationally designing multiplex PCR primer sets for amplicon sequencing and performing in silico PCR","j":"BMC Bioinformatics","a":["Limberis JD","Metcalfe JZ"],"d":"10.1186/s12859-023-05609-1","p":"38082220","pre":false,"m":true,"l":true},{"y":2023,"t":"selSeq: A method for the enrichment of non-polyadenylated RNAs including enhancer and long non-coding RNAs for sequencing","j":"PLoS One","a":["Limberis JD","Nalyvayko A","Ernst JD","Metcalfe JZ"],"d":"10.1371/journal.pone.0289442","p":"38015898","pre":false,"m":true,"l":true},{"y":2023,"t":"Bedaquiline resistance in patients with drug-resistant tuberculosis in Cape Town, South Africa: a retrospective longitudinal cohort study","j":"Lancet Microbe","a":["Derendinger B","Dippenaar A","de Vos M","…","Limberis J","…","Metcalfe J","…","Theron G"],"d":"10.1016/S2666-5247(23)00172-6","p":"37931638","pre":false,"m":true,"l":true},{"y":2023,"t":"A simple, single-tube overlapping amplicon-targeted Illumina sequencing assay","j":"PLoS One","a":["Limberis JD","Nalyvayko A","Ernst JD","Metcalfe JZ"],"d":"10.1371/journal.pone.0288687","p":"37708184","pre":false,"m":true,"l":true},{"y":2023,"t":"Time to Extubation Among ARDS Subjects With and Without COVID-19 Pneumonia","j":"Respir Care","a":["Burns GD","Phillips JS","Kallet RH","Glidden DV","Hendrickson CM","Metcalfe JZ"],"d":"10.4187/respcare.09876","p":"37280079","pre":false,"m":true,"l":false},{"y":2023,"t":"Circularization of rv0678 for Genotypic Bedaquiline Resistance Testing of Mycobacterium tuberculosis","j":"Microbiol Spectr","a":["Limberis JD","Nalyvayko A","Ernst JD","Metcalfe JZ"],"d":"10.1128/spectrum.04127-22","p":"36877083","pre":false,"m":true,"l":true},{"y":2022,"t":"TB prevalence in Zimbabwe: a national cross-sectional survey, 2014","j":"Int J Tuberc Lung Dis","a":["Chipinduro M","Timire C","Chirenda J","…","Metcalfe JZ","Sandy C"],"d":"10.5588/ijtld.21.0341","p":"34969430","pre":false,"m":true,"l":false},{"y":2022,"t":"Comparative Performance of Genomic Methods for the Detection of Pyrazinamide Resistance and Heteroresistance in Mycobacterium tuberculosis","j":"J Clin Microbiol","a":["Whitfield MG","Engelthaler DM","Allender C","…","Limberis J","…","Metcalfe JZ"],"d":"10.1128/JCM.01907-21","p":"34757831","pre":false,"m":true,"l":true},{"y":2021,"t":"Genetic variants and their association with phenotypic resistance to bedaquiline in Mycobacterium tuberculosis: a systematic review and individual isolate data analysis","j":"Lancet Microbe","a":["Ismail N","Rivière E","Limberis J","Huo S","Metcalfe JZ","Warren RM","Van Rie A"],"d":"10.1016/s2666-5247(21)00175-0","p":"34796339","pre":false,"m":true,"l":true},{"y":2021,"t":"Health care seeking patterns of rifampicin-resistant tuberculosis patients in Harare, Zimbabwe: A prospective cohort study","j":"PLoS One","a":["Tadokera R","Huo S","Theron G","Timire C","Manyau-Makumbirofa S","Metcalfe JZ"],"d":"10.1371/journal.pone.0254204","p":"34270593","pre":false,"m":true,"l":false},{"y":2021,"t":"Catastrophic costs among tuberculosis-affected households in Zimbabwe: A national health facility-based survey","j":"Trop Med Int Health","a":["Timire C","Ngwenya M","Chirenda J","Metcalfe JZ","…","Sandy C"],"d":"10.1111/tmi.13647","p":"34192392","pre":false,"m":true,"l":false},{"y":2021,"t":"Anaerobe-enriched gut microbiota predicts pro-inflammatory responses in pulmonary tuberculosis","j":"EBioMedicine","a":["Naidoo CC","Nyawo GR","Sulaiman I","…","Limberis J","…","Theron G"],"d":"10.1016/j.ebiom.2021.103374","p":"33975252","pre":false,"m":false,"l":true},{"y":2021,"t":"Xpert Mycobacterium tuberculosis/Rifampicin-Detected Rifampicin Resistance is a Suboptimal Surrogate for Multidrug-resistant Tuberculosis in Eastern Democratic Republic of the Congo: Diagnostic and Clinical Implications","j":"Clin Infect Dis","a":["Bisimwa BC","Nachega JB","Warren RM","…","Metcalfe JZ","…","Kashongwe ZM"],"d":"10.1093/cid/ciaa873","p":"32590841","pre":false,"m":true,"l":false},{"y":2020,"t":"Distinct lung microbiota associate with HIV-associated chronic lung disease in children","j":"Sci Rep","a":["Bhadriraju S","Fadrosh DW","Shenoy MK","…","Metcalfe JZ"],"d":"10.1038/s41598-020-73085-1","p":"32999331","pre":false,"m":true,"l":false},{"y":2020,"t":"Bacterial and host determinants of cough aerosol culture positivity in patients with drug-resistant versus drug-susceptible tuberculosis","j":"Nat Med","a":["Theron G","Limberis J","Venter R","…","Dheda K"],"d":"10.1038/s41591-020-0940-2","p":"32601338","pre":false,"m":false,"l":true},{"y":2020,"t":"Management and Outcomes of Critically-III Patients with COVID-19 Pneumonia at a Safety-net Hospital in San Francisco, a Region with Early Public Health Interventions: A Case Series","j":"medRxiv","a":["Vanderburg S","Alipanah N","Crowder R","…","Metcalfe JZ","…","Hendrickson CM"],"d":"10.1101/2020.05.27.20114090","p":"32511538","pre":true,"m":true,"l":false},{"y":2020,"t":"Differential RD-1-specific IFN-γ host responses to diverse Mycobacterium tuberculosis strains in HIV-uninfected persons may be explained by genotypic variation in the ESX-1 region","j":"Int J Infect Dis","a":["Tomasicchio M","Limberis J","van der Merwe R","…","Dheda K"],"d":"10.1016/j.ijid.2020.04.053","p":"32339714","pre":false,"m":false,"l":true},{"y":2020,"t":"A landscape of genomic alterations at the root of a near-untreatable tuberculosis epidemic","j":"BMC Med","a":["Klopper M","Heupink TH","Hill-Cawthorne G","…","Limberis J","…","Warren RM"],"d":"10.1186/s12916-019-1487-2","p":"32014024","pre":false,"m":false,"l":true},{"y":2020,"t":"A Human Lung Challenge Model to Evaluate the Safety and Immunogenicity of PPD and Live Bacillus Calmette-Guérin","j":"Am J Respir Crit Care Med","a":["Davids M","Pooran A","Hermann C","…","Limberis J","…","Dheda K"],"d":"10.1164/rccm.201908-1580OC","p":"31860339","pre":false,"m":false,"l":true},{"y":2020,"t":"A regimen containing bedaquiline and delamanid compared to bedaquiline in patients with drug-resistant tuberculosis","j":"Eur Respir J","a":["Olayanju O","Esmail A","Limberis J","Dheda K"],"d":"10.1183/13993003.01181-2019","p":"31619478","pre":false,"m":false,"l":true},{"y":2019,"t":"Minority Mycobacterium tuberculosis Genotypic Populations as an Indicator of Subsequent Phenotypic Resistance","j":"Am J Respir Cell Mol Biol","a":["Engelthaler DM","Streicher EM","Kelley EJ","…","Metcalfe JZ"],"d":"10.1165/rcmb.2019-0178LE","p":"31774334","pre":false,"m":true,"l":false},{"y":2019,"t":"Prevalence of drug-resistant tuberculosis in Zimbabwe: A health facility-based cross-sectional survey","j":"Int J Infect Dis","a":["Timire C","Metcalfe JZ","Chirenda J","…","Sandy C"],"d":"10.1016/j.ijid.2019.07.021","p":"31357057","pre":false,"m":true,"l":false},{"y":2019,"t":"Same-Day Tools, Including Xpert Ultra and IRISA-TB, for Rapid Diagnosis of Pleural Tuberculosis: a Prospective Observational Study","j":"J Clin Microbiol","a":["Meldau R","Randall P","Pooran A","Limberis J","…","Dheda K"],"d":"10.1128/JCM.00614-19","p":"31270183","pre":false,"m":false,"l":true},{"y":2019,"t":"Linezolid interruption in patients with fluoroquinolone-resistant tuberculosis receiving a bedaquiline-based treatment regimen","j":"Int J Infect Dis","a":["Olayanju O","Esmail A","Limberis J","Gina P","Dheda K"],"d":"10.1016/j.ijid.2019.04.028","p":"31100421","pre":false,"m":false,"l":true},{"y":2019,"t":"Effect of Xpert MTB/RIF on clinical outcomes in routine care settings: individual patient data meta-analysis","j":"Lancet Glob Health","a":["Di Tanna GL","Khaki AR","Theron G","…","Metcalfe JZ"],"d":"10.1016/S2214-109X(18)30458-3","p":"30683238","pre":false,"m":true,"l":false},{"y":2018,"t":"Long-term bedaquiline-related treatment outcomes in patients with extensively drug-resistant tuberculosis from South Africa","j":"Eur Respir J","a":["Olayanju O","Limberis J","Esmail A","…","Dheda K"],"d":"10.1183/13993003.00544-2018","p":"29700106","pre":false,"m":false,"l":true},{"y":2017,"t":"Mycobacterium tuberculosis Subculture Results in Loss of Potentially Clinically Relevant Heteroresistance","j":"Antimicrob Agents Chemother","a":["Metcalfe JZ","Streicher E","Theron G","…","Engelthaler DM"],"d":"10.1128/AAC.00888-17","p":"28893776","pre":false,"m":true,"l":false},{"y":2017,"t":"Cryptic Microheteroresistance Explains Mycobacterium tuberculosis Phenotypic Resistance","j":"Am J Respir Crit Care Med","a":["Metcalfe JZ","Streicher E","Theron G","…","Engelthaler DM"],"d":"10.1164/rccm.201703-0556OC","p":"28614668","pre":false,"m":true,"l":false},{"y":2017,"t":"Outcomes, infectiousness, and transmission dynamics of patients with extensively drug-resistant tuberculosis and home-discharged patients with programmatically incurable tuberculosis: a prospective cohort study","j":"Lancet Respir Med","a":["Dheda K","Limberis JD","Pietersen E","…","Warren RM"],"d":"10.1016/S2213-2600(16)30433-7","p":"28109869","pre":false,"m":false,"l":true},{"y":2016,"t":"Elucidating the role of clofazimine for the treatment of tuberculosis","j":"Int J Tuberc Lung Dis","a":["O'Donnell MR","Padayatchi N","Metcalfe JZ"],"d":"10.5588/ijtld.16.0073","p":"28240574","pre":false,"m":true,"l":false},{"y":2016,"t":"Selected questions and controversies about bedaquiline: a view from the field","j":"Int J Tuberc Lung Dis","a":["Dheda K","Esmail A","Limberis J","Maartens G"],"d":"10.5588/ijtld.16.0065","p":"28240569","pre":false,"m":false,"l":true},{"y":2016,"t":"Tuberculosis progression rates in U.S. Immigrants following screening with interferon-gamma release assays","j":"BMC Public Health","a":["Blount RJ","Tran MC","Everett CK","…","Metcalfe JZ","…","Nahid P"],"d":"10.1186/s12889-016-3519-6","p":"27558397","pre":false,"m":true,"l":false},{"y":2016,"t":"Xpert(®) MTB/RIF detection of rifampin resistance and time to treatment initiation in Harare, Zimbabwe","j":"Int J Tuberc Lung Dis","a":["Metcalfe JZ","Makumbirofa S","Makamure B","Sandy C","Bara W","Mason P","Hopewell PC"],"d":"10.5588/ijtld.15.0696","p":"27287639","pre":false,"m":true,"l":false},{"y":2016,"t":"Re-inventing adherence: toward a patient-centered model of care for drug-resistant tuberculosis and HIV","j":"Int J Tuberc Lung Dis","a":["O'Donnell MR","Daftary A","Frick M","…","Metcalfe JZ","…","Friedland G"],"d":"10.5588/ijtld.15.0360","p":"26970149","pre":false,"m":true,"l":false},{"y":2016,"t":"Xpert MTB/RIF Results in Patients With Previous Tuberculosis: Can We Distinguish True From False Positive Results?","j":"Clin Infect Dis","a":["Theron G","Venter R","Calligaro G","…","Limberis J","…","Dheda K"],"d":"10.1093/cid/civ1223","p":"26908793","pre":false,"m":false,"l":true},{"y":2015,"t":"Moving Beyond Directly Observed Therapy for Tuberculosis","j":"PLoS Med","a":["Metcalfe JZ","O'Donnell MR","Bangsberg DR"],"d":"10.1371/journal.pmed.1001877","p":"26372602","pre":false,"m":true,"l":false},{"y":2015,"t":"Suboptimal specificity of Xpert MTB/RIF among treatment-experienced patients","j":"Eur Respir J","a":["Metcalfe JZ","Makumbirofa S","Makamure B","…","Mason P"],"d":"10.1183/09031936.00214114","p":"25792637","pre":false,"m":true,"l":false},{"y":2015,"t":"Genomic epidemiology of multidrug-resistant Mycobacterium tuberculosis during transcontinental spread","j":"J Infect Dis","a":["Coscolla M","Barry PM","Oeltmann JE","…","Metcalfe JZ"],"d":"10.1093/infdis/jiv025","p":"25601940","pre":false,"m":true,"l":false},{"y":2015,"t":"Analysis of Green Light Committee implementation and acquisition of second-line drug resistance","j":"Clin Infect Dis","a":["Metcalfe JZ","Vittinghoff E","Hopewell PC"],"d":"10.1093/cid/ciu1147","p":"25527651","pre":false,"m":true,"l":false},{"y":2014,"t":"Impact of Xpert MTB/RIF on Antiretroviral Therapy-Associated Tuberculosis and Mortality: A Pragmatic Randomized Controlled Trial","j":"Open Forum Infect Dis","a":["Mupfumi L","Makamure B","Chirehwa M","…","Metcalfe JZ","Mutetwa R"],"d":"10.1093/ofid/ofu038","p":"25734106","pre":false,"m":true,"l":false},{"y":2014,"t":"Xpert MTB/RIF false detection of rifampin-resistant tuberculosis from prior infection","j":"Am J Respir Crit Care Med","a":["Kelly JD","Grace Lin SY","Barry PM","Keh C","Higashi J","Metcalfe JZ"],"d":"10.1164/rccm.201408-1500LE","p":"25436783","pre":false,"m":true,"l":false},{"y":2014,"t":"Empiric tuberculosis treatment in retreatment patients in high HIV/tuberculosis-burden settings","j":"Lancet Infect Dis","a":["Metcalfe JZ","Mason P","Mungofa S","Sandy C","Hopewell PC"],"d":"10.1016/S1473-3099(14)70879-5","p":"25164190","pre":false,"m":true,"l":false},{"y":2014,"t":"Impact of GeneXpert MTB/RIF on patients and tuberculosis programs in a low-burden setting. a hypothetical trial","j":"Am J Respir Crit Care Med","a":["Davis JL","Kawamura LM","Chaisson LH","…","Metcalfe JZ","…","Cattamanchi A"],"d":"10.1164/rccm.201311-1974OC","p":"24869625","pre":false,"m":true,"l":false},{"y":2014,"t":"Gamma interferon release assays for detection of Mycobacterium tuberculosis infection","j":"Clin Microbiol Rev","a":["Pai M","Denkinger CM","Kik SV","…","Metcalfe JZ","…","Banaei N"],"d":"10.1128/CMR.00034-13","p":"24396134","pre":false,"m":true,"l":false},{"y":2014,"t":"Drug-resistant tuberculosis in high-risk groups, Zimbabwe","j":"Emerg Infect Dis","a":["Metcalfe JZ","Makumbirofa S","Makamure B","…","Mason P"],"d":"10.3201/eid2001.130732","p":"24377879","pre":false,"m":true,"l":false},{"y":2013,"t":"Rapid molecular testing for TB to guide respiratory isolation in the U.S.: a cost-benefit analysis","j":"PLoS One","a":["Millman AJ","Dowdy DW","Miller CR","Brownell R","Metcalfe JZ","Cattamanchi A","Davis JL"],"d":"10.1371/journal.pone.0079669","p":"24278155","pre":false,"m":true,"l":false},{"y":2013,"t":"A transcriptional signature for active TB: have we found the needle in the haystack?","j":"PLoS Med","a":["Cattamanchi A","Walter ND","Metcalfe JZ","Davis JL"],"d":"10.1371/journal.pmed.1001539","p":"24167454","pre":false,"m":true,"l":false},{"y":2013,"t":"Rifampin monoresistant tuberculosis and HIV comorbidity in California, 1993-2008: a retrospective cohort study","j":"AIDS","a":["Prach LM","Pascopella L","Barry PM","Flood J","Porco TC","Hopewell PC","Metcalfe JZ"],"d":"10.1097/01.aids.0000432445.07437.07","p":"23842135","pre":false,"m":true,"l":false},{"y":2013,"t":"Tuberculosis and HIV co-infection, California, USA, 1993–2008","j":"Emerg Infect Dis","a":["Metcalfe JZ","Porco TC","Westenhouse J","…","Flood J"],"d":"10.3201/eid1903.121521","p":"23745218","pre":false,"m":true,"l":false},{"y":2013,"t":"Systematic review of clofazimine for the treatment of drug-resistant tuberculosis","j":"Int J Tuberc Lung Dis","a":["Gopal M","Padayatchi N","Metcalfe JZ","O'Donnell MR"],"d":"10.5588/ijtld.12.0144","p":"23541151","pre":false,"m":true,"l":false},{"y":2013,"t":"Microscopic-observation drug-susceptibility assay for the diagnosis of drug-resistant tuberculosis in Harare, Zimbabwe","j":"PLoS One","a":["Makamure B","Mhaka J","Makumbirofa S","Mutetwa R","Mupfumi L","Mason P","Metcalfe JZ"],"d":"10.1371/journal.pone.0055872","p":"23409072","pre":false,"m":true,"l":false},{"y":2013,"t":"Test variability of the QuantiFERON-TB gold in-tube assay in clinical practice","j":"Am J Respir Crit Care Med","a":["Metcalfe JZ","Cattamanchi A","McCulloch CE","Lew JD","Ha NP","Graviss EA"],"d":"10.1164/rccm.201203-0430OC","p":"23103734","pre":false,"m":true,"l":false},{"y":2012,"t":"A causal framework for understanding the effect of losses to follow-up on epidemiologic analyses in clinic-based cohorts: the case of HIV-infected patients on antiretroviral therapy in Africa","j":"Am J Epidemiol","a":["Geng EH","Glidden DV","Bangsberg DR","…","Metcalfe JZ","…","Petersen ML"],"d":"10.1093/aje/kwr444","p":"22306557","pre":false,"m":true,"l":false},{"y":2011,"t":"Interferon-γ release assays for active pulmonary tuberculosis diagnosis in adults in low- and middle-income countries: systematic review and meta-analysis","j":"J Infect Dis","a":["Metcalfe JZ","Everett CK","Steingart KR","Cattamanchi A","Huang L","Hopewell PC","Pai M"],"d":"10.1093/infdis/jir410","p":"21996694","pre":false,"m":true,"l":false},{"y":2011,"t":"TB/HIV: an orphan disease?","j":"Am J Respir Crit Care Med","a":["Brust JC","O'Donnell MR","Metcalfe JZ"],"d":"10.1164/rccm.201010-1753ED","p":"21642250","pre":false,"m":true,"l":false},{"y":2011,"t":"Genotyping of Mycobacterium tuberculosis: application in epidemiologic studies","j":"Future Microbiol","a":["Kato-Maeda M","Metcalfe JZ","Flores L"],"d":"10.2217/fmb.10.165","p":"21366420","pre":false,"m":true,"l":false},{"y":2011,"t":"Interferon-gamma release assays for the diagnosis of latent tuberculosis infection in HIV-infected individuals: a systematic review and meta-analysis","j":"J Acquir Immune Defic Syndr","a":["Cattamanchi A","Smith R","Steingart KR","Metcalfe JZ","…","Pai M"],"d":"10.1097/QAI.0b013e31820b07ab","p":"21239993","pre":false,"m":true,"l":false},{"y":2010,"t":"Determinants of multidrug-resistant tuberculosis clusters, California, USA, 2004-2007","j":"Emerg Infect Dis","a":["Metcalfe JZ","Kim EY","Lin SY","…","Kato-Maeda M"],"d":"10.3201/eid1609.100253","p":"20735924","pre":false,"m":true,"l":false},{"y":2010,"t":"Clinical and radiographic factors do not accurately diagnose smear-negative tuberculosis in HIV-infected inpatients in Uganda: a cross-sectional study","j":"PLoS One","a":["Davis JL","Worodria W","Kisembo H","Metcalfe JZ","…","Huang L"],"d":"10.1371/journal.pone.0009859","p":"20361038","pre":false,"m":true,"l":false},{"y":2010,"t":"Evaluation of quantitative IFN-gamma response for risk stratification of active tuberculosis suspects","j":"Am J Respir Crit Care Med","a":["Metcalfe JZ","Cattamanchi A","Vittinghoff E","…","Nahid P"],"d":"10.1164/rccm.200906-0981OC","p":"19797760","pre":false,"m":true,"l":false},{"y":2009,"t":"Clinical characteristics and treatment outcomes of patients with isoniazid-monoresistant tuberculosis","j":"Clin Infect Dis","a":["Cattamanchi A","Dantes RB","Metcalfe JZ","…","Nahid P"],"d":"10.1086/595689","p":"19086909","pre":false,"m":true,"l":false}];
+
+(function () {
+  var list = document.getElementById('pub-list');
+  var q = document.getElementById('pub-q');
+  var count = document.getElementById('pub-count');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.pub-filter'));
+  var test = { all: function () { return true; }, m: function (p) { return p.m; }, l: function (p) { return p.l; }, ml: function (p) { return p.m && p.l; } };
+  var filter = 'all';
+
+  buttons.forEach(function (b) { b.querySelector('small').textContent = PUBS.filter(test[b.dataset.f]).length; });
+  document.getElementById('pub-range').textContent = PUBS.length + ' papers since ' + Math.min.apply(null, PUBS.map(function (p) { return p.y; }));
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function isLab(a, p) { return (p.m && /^Metcalfe J/.test(a)) || (p.l && /^Limberis J/.test(a)); }
+
+  function render() {
+    var term = q.value.trim().toLowerCase();
+    var shown = PUBS.filter(function (p) {
+      return test[filter](p) && (!term || (p.t + ' ' + p.j + ' ' + p.a.join(' ')).toLowerCase().indexOf(term) !== -1);
+    });
+    count.textContent = shown.length === PUBS.length ? '' : shown.length + ' shown';
+    if (!shown.length) { list.innerHTML = '<p class="ml-muted">No papers match. Try a shorter search or another filter.</p>'; return; }
+    var years = [], byYear = {};
+    shown.forEach(function (p) { if (!byYear[p.y]) { byYear[p.y] = []; years.push(p.y); } byYear[p.y].push(p); });
+    list.innerHTML = years.map(function (y) {
+      return '<div class="pub-year"><h3>' + y + '</h3><ol>' + byYear[y].map(function (p) {
+        var href = p.d ? 'https://doi.org/' + p.d : 'https://pubmed.ncbi.nlm.nih.gov/' + p.p + '/';
+        var authors = p.a.map(function (a) { return isLab(a, p) ? '<b>' + esc(a) + '</b>' : esc(a); }).join(', ').replace(/, …,/g, ' …');
+        return '<li class="pub"><a href="' + href + '" target="_blank" rel="noopener">' + esc(p.t) + '</a>' +
+          '<span class="pub-authors">' + authors + '</span>' +
+          '<span class="pub-journal"><i>' + esc(p.j) + '</i>. ' + p.y + '.' + (p.pre ? '<span class="ml-tag pub-pre">Preprint</span>' : '') + '</span></li>';
+      }).join('') + '</ol></div>';
+    }).join('');
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.dataset.f;
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      render();
+    });
+  });
+  q.addEventListener('input', render);
+  render();
+})();
+
+// A faint acid-fast smear behind the hero: scattered pink bacilli.
+(function () {
+  var cv = document.getElementById('smear'), ctx = cv.getContext('2d'), t;
+  function draw() {
+    var r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = r.width * dpr; cv.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.strokeStyle = '#f07167'; ctx.lineCap = 'round';
+    var seed = 7;
+    function rand() { return (seed = (seed * 16807) % 2147483647) / 2147483647; }
+    var n = Math.round(r.width * r.height / 9000);
+    for (var i = 0; i < n; i++) {
+      var x = rand() * r.width, y = rand() * r.height;
+      var len = 8 + rand() * 10, ang = rand() * Math.PI, bend = (rand() - 0.5) * 6;
+      var dx = Math.cos(ang) * len / 2, dy = Math.sin(ang) * len / 2;
+      ctx.globalAlpha = 0.04 + rand() * 0.07;
+      ctx.lineWidth = 2 + rand() * 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x - dx, y - dy);
+      ctx.quadraticCurveTo(x - dy / len * bend * 2, y + dx / len * bend * 2, x + dx, y + dy);
+      ctx.stroke();
+    }
+  }
+  draw();
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>
